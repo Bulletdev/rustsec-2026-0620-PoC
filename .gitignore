@@ -1,4 +1,21 @@
-.zig-cache/
+# Zig build artifacts
 zig-out/
+zig-cache/
+.zig-cache/
 zig-pkg/
 *.o
+
+# Scan outputs
+*.json
+*.md.report
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
