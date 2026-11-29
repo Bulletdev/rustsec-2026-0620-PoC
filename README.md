@@ -7,6 +7,12 @@ Independent security research on **RUSTSEC-2026-0620** - AVX-512 `negate_lazy` u
 
 <table>
   <tr>
+    <td align="center"><img src="public/PoC5-vuln-confirmed.png" alt="Vulnerability confirmed on AVX-512"><br><sub>VULNERABILITY CONFIRMED - negate_lazy underflow on AMD EPYC 9354P (AVX-512)</sub></td>
+  </tr>
+</table>
+
+<table>
+  <tr>
     <td align="center"><img src="public/PoC1.png" alt="Batch scan - Jito, Namada"><br><sub>Batch scan - Jito (CRIT 100) + Namada nightly evidence</sub></td>
     <td align="center"><img src="public/PoC3.png" alt="Chainflip CRIT 100"><br><sub>Chainflip - nightly-2026-01-06 in production toolchain</sub></td>
   </tr>
