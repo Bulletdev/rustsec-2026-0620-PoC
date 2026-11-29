@@ -7,12 +7,12 @@ Independent security research on **RUSTSEC-2026-0620** - AVX-512 `negate_lazy` u
 
 <table>
   <tr>
-    <td><img src="public/PoC1.png" alt="Batch scan - Jito, Namada"></td>
-    <td><img src="public/PoC3.png" alt="Chainflip CRIT 100"></td>
+    <td align="center"><img src="public/PoC1.png" alt="Batch scan - Jito, Namada"><br><sub>Batch scan - Jito (CRIT 100) + Namada nightly evidence</sub></td>
+    <td align="center"><img src="public/PoC3.png" alt="Chainflip CRIT 100"><br><sub>Chainflip - nightly-2026-01-06 in production toolchain</sub></td>
   </tr>
   <tr>
-    <td><img src="public/PoC2.png" alt="Namada nightly evidence"></td>
-    <td><img src="public/PoC4.png" alt="Summary 5 CRIT 1 LOW"></td>
+    <td align="center"><img src="public/PoC2.png" alt="Namada nightly evidence"><br><sub>Namada - 30+ nightly refs in Makefile + CI workflows</sub></td>
+    <td align="center"><img src="public/PoC4.png" alt="Summary 5 CRIT 1 LOW"><br><sub>Batch summary - 6 repos, 5 CRIT, 1 LOW</sub></td>
   </tr>
 </table>
 
