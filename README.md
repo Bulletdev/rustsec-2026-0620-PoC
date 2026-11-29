@@ -36,10 +36,12 @@ Independent security research on **RUSTSEC-2026-0620** - AVX-512 `negate_lazy` u
 ## Repository Structure
 
 ```
+poc/                                    Rust PoC - regression test vectors verification
+  src/main.rs                           Runs issue #934 vectors against vartime_multiscalar_mul
+  Cargo.toml                            Pins curve25519-dalek 4.1.3 (vulnerable)
 checklist-bounty-rustsec-2026-0620.md   Triaging checklist + bounty/CVE workflow
 prd-scanner-zig-rustsec-2026-0620.md    PRD for the scanner tool
 rustsec-scanner/                        Zig scanner - finds vulnerable downstream projects
-  build.zig / build.zig.zon             Build configuration (Zig 0.14+)
   src/
     main.zig                            CLI entry point + arg parsing
     types.zig                           SemVer, VersionRange, ScanResult, constants
@@ -55,13 +57,15 @@ public/                                 Evidence screenshots
 ## Quick Start
 
 ```bash
-# Build the scanner (Zig >= 0.14.0 required)
+# --- PoC: verify the bug with official test vectors ---
+cd poc
+cargo run --release                    # stable = PASS (serial/simd backend)
+cargo +nightly run --release           # nightly + AVX-512 CPU = FAIL
+
+# --- Scanner: build ---
 cd rustsec-scanner
 zig build -Doptimize=ReleaseFast
-file ./zig-out/bin/rustsec-scanner
-
-# Run tests (11/11)
-zig build test
+zig build test                         # 11/11 tests
 
 # Scan a single repo (sparse checkout - no full clone)
 ./zig-out/bin/rustsec-scanner --repo https://github.com/chainflip-io/chainflip-backend --min-score 1
