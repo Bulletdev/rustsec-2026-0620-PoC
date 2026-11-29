@@ -5,6 +5,17 @@ Independent security research on **RUSTSEC-2026-0620** - AVX-512 `negate_lazy` u
 **Author:** Michael D. Bullet
 **Date:** 2026-11-29
 
+<table>
+  <tr>
+    <td><img src="public/PoC1.png" alt="Batch scan - Jito, Namada"></td>
+    <td><img src="public/PoC3.png" alt="Chainflip CRIT 100"></td>
+  </tr>
+  <tr>
+    <td><img src="public/PoC2.png" alt="Namada nightly evidence"></td>
+    <td><img src="public/PoC4.png" alt="Summary 5 CRIT 1 LOW"></td>
+  </tr>
+</table>
+
 ## Overview
 
 `F51x4Unreduced::negate_lazy` in the AVX-512 backend uses `bias = 16p` (limbs < 2^55), but inputs from prior operations can have limbs slightly above 2^55 (e.g. `x[4] = 2^55 + 8`). This causes unsigned underflow, producing incorrect results in `vartime_multiscalar_mul`.
@@ -73,25 +84,7 @@ echo "https://github.com/chainflip-io/chainflip-backend" | ./zig-out/bin/rustsec
 ./zig-out/bin/rustsec-scanner --github --min-score 50
 ```
 
-## Evidence
-
-**Batch scan - Jito (Solana MEV), Namada, Sui, Penumbra, Tangle, Astar**
-
-5 CRIT + 1 LOW across major blockchain validators and infrastructure:
-
-![Batch scan part 1](public/PoC1.png)
-
-![Batch scan part 2 - Namada nightly evidence](public/PoC2.png)
-
-**Single repo scan - Chainflip (nightly-2026-01-06 in production toolchain)**
-
-![Chainflip CRIT 100](public/PoC3.png)
-
-**Full batch results - 6 repos varridos, 5 CRIT, 1 LOW**
-
-![Summary - 5 CRIT 1 LOW](public/PoC4.png)
-
-### Scan Results
+## Scan Results
 
 | Project | Version | Range | Score | Backend | Surface | Bounty |
 |---------|---------|-------|-------|---------|---------|--------|
